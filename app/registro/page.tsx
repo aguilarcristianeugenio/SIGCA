@@ -118,11 +118,12 @@ export default function RegistrationPage() {
       .toLowerCase();
     const supabase = createClient();
 
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
     const { data: auth, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/acceso`,
+        emailRedirectTo: `${origin}/auth/callback`,
         data: {
           nombre: String(data.get("nombre") || "").trim(),
           apellido: String(data.get("apellido") || "").trim(),
