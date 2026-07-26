@@ -121,7 +121,7 @@ export async function GET(request: Request) {
       });
     }
 
-    registros.push(...((data || []) as Record<string, unknown>[]));
+    registros.push(...((data || []) as unknown as Record<string, unknown>[]));
     if (!data || data.length < TAMANO_LOTE) break;
     desde += TAMANO_LOTE;
   }
