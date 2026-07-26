@@ -87,12 +87,8 @@ export default function RegistrationPage() {
         if (agreementsResult.data && agreementsResult.data.length > 0) {
           setAgreements(agreementsResult.data);
         }
-      }).catch(() => {
-        // Mantiene la lista por defecto si hay error de red o RLS
-      });
-    } catch {
-      // Fallback a lista estática por defecto
-    }
+      }).catch(() => {});
+    } catch {}
   }, []);
 
   async function register(event: FormEvent<HTMLFormElement>) {
@@ -149,7 +145,7 @@ export default function RegistrationPage() {
     await supabase.auth.signOut();
     form.reset();
     setMessage({
-      text: "Solicitud enviada. Revisá tu correo electrónico y confirmá la cuenta. La administración de AOMA deberá aprobarla antes del primer ingreso.",
+      text: "Solicitud enviada con éxito. La administración de AOMA revisará y aprobará tu cuenta antes de tu primer ingreso.",
       type: "success",
     });
     setLoading(false);
@@ -256,7 +252,7 @@ export default function RegistrationPage() {
               id="confirmation"
               name="confirmation"
               type="password"
-              minLength={8}
+              minLength={6}
               required
             />
           </div>
